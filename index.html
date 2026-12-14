@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8c8d4">
+  <meta name="description" content="A little birthday surprise made with love.">
+  <title>A Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <audio id="background-music" src="Following%20Her%20%28Background%20Score%29.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">♫ <span>Music</span></button>
+
+  <main>
+    <!-- HERO: Names and dates are personalized in the CONFIG section at the top of script.js. -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="floaties" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">A little note from my heart</p>
+        <h1 id="hero-title">Happy Birthday, <span id="hero-name">[My Potato]</span></h1>
+        <p class="hero-subtitle" id="hero-subtitle">I made something special for you</p>
+        <p class="countdown" id="countdown" aria-live="polite" hidden></p>
+        <button class="button button-primary" id="open-surprise" type="button">Tap to open your surprise <span aria-hidden="true">♡</span></button>
+        <a class="scroll-cue" href="#story">Scroll down, my love <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="hero-sparkle sparkle-one" aria-hidden="true">✦</span>
+      <span class="hero-sparkle sparkle-two" aria-hidden="true">✧</span>
+    </section>
+
+    <!-- OUR STORY: Edit story moments in the CONFIG section at the top of script.js. Add images to images/. -->
+    <section class="section story-section" id="story" aria-labelledby="story-title">
+      <div class="section-heading container reveal">
+        <p class="eyebrow">The beginning of us</p>
+        <h2 id="story-title">Our little story</h2>
+        <p>Every favorite memory has you in it.</p>
+      </div>
+      <div class="timeline container" id="timeline"></div>
+    </section>
+
+
+    <!-- GALLERY: Add your photos as images/gallery1.jpg through images/gallery6.jpg. -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading container reveal">
+        <p class="eyebrow">Little snapshots, big feelings</p>
+        <h2 id="gallery-title">Our photo album</h2>
+        <p>Six moments I want to keep close.</p>
+      </div>
+      <div class="gallery-grid container" id="gallery-grid"></div>
+    </section>
+
+    <!-- LOVE LETTER: Replace the letter text in the CONFIG section at the top of script.js. -->
+    <section class="section letter-section" id="letter" aria-labelledby="letter-title">
+      <div class="section-heading container reveal">
+        <p class="eyebrow">Just between us</p>
+        <h2 id="letter-title">A little love letter</h2>
+      </div>
+      <article class="letter-card container reveal">
+        <span class="letter-flower" aria-hidden="true">✿</span>
+        <p class="letter-copy" id="letter-copy" aria-live="polite"></p>
+        <span class="letter-caret" id="letter-caret" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    <!-- FINAL SURPRISE: Personalize the coupon message in the CONFIG section at the top of script.js. -->
+    <section class="section finale-section" id="finale" aria-labelledby="finale-title">
+      <div class="section-heading container reveal">
+        <p class="eyebrow">One last little surprise</p>
+        <h2 id="finale-title">There’s a gift for you</h2>
+        <p>Go on, open it!</p>
+      </div>
+      <button class="gift-button container" id="gift-button" type="button" aria-label="Open your birthday gift">
+        <span class="gift-bow" aria-hidden="true"></span>
+        <span class="gift-lid" aria-hidden="true"></span>
+        <span class="gift-box" aria-hidden="true"></span>
+        <span class="gift-hint">Open your gift</span>
+      </button>
+      <article class="coupon-card container" id="coupon-card" hidden>
+        <span aria-hidden="true">✧ A little treat for you ✧</span>
+        <p id="coupon-message"></p>
+        <span class="coupon-heart" aria-hidden="true">♡</span>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love by <span id="footer-name">Senior</span></p>
+    <button class="secret-heart" id="secret-heart" type="button" aria-label="A secret for you">♥</button>
+    <p class="secret-message" id="secret-message" hidden></p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-image" alt="" loading="lazy" decoding="async">
+RUN
+      <p class="lightbox-placeholder" id="lightbox-placeholder" hidden>Add photo here</p>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
